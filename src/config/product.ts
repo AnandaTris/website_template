@@ -8,10 +8,15 @@
 
 export type Colorway = {
   name: string;
-  /** Base body color used by the product render */
+  /** Swatch color, and base body color for the vector fallback render */
   body: string;
   /** Rim-light / glow tint used behind the render */
   glow: string;
+  /**
+   * Product photo for this finish (path in /public or a full URL).
+   * When set it replaces the built-in vector render for this colorway.
+   */
+  image?: string;
 };
 
 export type Feature = {
@@ -154,10 +159,10 @@ export const product: ProductConfig = {
     },
   ],
   colorways: [
-    { name: "Black", body: "#1b1b1f", glow: "#a9c1e8" },
-    { name: "White Smoke", body: "#d9d7d2", glow: "#e8e4da" },
-    { name: "Deep Plum", body: "#3c2440", glow: "#c9a0d8" },
-    { name: "Lunar Blue", body: "#2a3550", glow: "#8fb2e8" },
+    { name: "Black", body: "#1b1b1f", glow: "#a9c1e8", image: "/products/black.jpg" },
+    { name: "White Smoke", body: "#d9d7d2", glow: "#e8e4da", image: "/products/white-smoke.jpg" },
+    { name: "Deep Plum", body: "#3c2440", glow: "#c9a0d8", image: "/products/deep-plum.jpg" },
+    { name: "Lunar Blue", body: "#2a3550", glow: "#8fb2e8", image: "/products/lunar-blue.jpg" },
   ],
   specs: [
     {

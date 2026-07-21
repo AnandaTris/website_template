@@ -95,9 +95,13 @@ function EarbudRender({ colorway }: { colorway: Colorway }) {
   );
 }
 
+const FEATHER_MASK =
+  "radial-gradient(closest-side, black 58%, transparent 99%)";
+
 /**
- * The product image used across the site. Renders the stylized earbud pair,
- * or a real photo when `heroImage` is set in the product config.
+ * The product image used across the site. Renders the finish's product photo
+ * (`colorway.image`, falling back to the global `heroImage`), feathered into
+ * the page background; without either it draws the built-in vector render.
  */
 export function ProductVisual({
   colorway,
@@ -106,22 +110,24 @@ export function ProductVisual({
   colorway: Colorway;
   className?: string;
 }) {
+  const photo = colorway.image ?? product.heroImage;
+
   return (
-    <div className={className} aria-hidden={product.heroImage ? undefined : true}>
+    <div className={className} aria-hidden={photo ? undefined : true}>
       <div
         className="absolute inset-0 -z-10 rounded-full blur-3xl"
         style={{
           background: `radial-gradient(closest-side, ${colorway.glow}26, transparent)`,
         }}
       />
-      {product.heroImage ? (
+      {photo ? (
         <Image
-          src={product.heroImage}
+          src={photo}
           alt={`${product.name} in ${colorway.name}`}
-          width={840}
-          height={840}
-          priority
-          className="h-full w-full object-contain"
+          fill
+          sizes="(max-width: 768px) 90vw, 800px"
+          className="object-cover"
+          style={{ maskImage: FEATHER_MASK, WebkitMaskImage: FEATHER_MASK }}
         />
       ) : (
         <EarbudRender colorway={colorway} />

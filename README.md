@@ -31,8 +31,12 @@ colorways, and specs — and every section of the site updates automatically:
   another image host, add it to `images.remotePatterns` in `next.config.ts`.
 - **`features`** — the bento cards. Each card picks one of four animated
   ornaments via `visual`: `"anc"`, `"immersive"`, `"battery"`, or `"fit"`.
-- **`colorways`** — the finish picker. `body` tints the product render,
-  `glow` tints the ambient light behind it.
+- **`colorways`** — the finishes. Each has an `image` (product photo in
+  `/public/products`, shown feathered into the dark background), a `body`
+  swatch color, and a `glow` for the ambient light behind it. Remove `image`
+  to fall back to the built-in vector render. The bundled photos are
+  AI-generated, logo-free studio shots — swap in real product photography by
+  replacing the files or paths.
 - **`specs`** — grouped spec tables.
 - **`heroImage`** — optional. Drop a photo in `/public` (e.g.
   `/public/product.png`), set `heroImage: "/product.png"`, and the real photo
