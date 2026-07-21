@@ -125,7 +125,7 @@ export function ProductVisual({
           src={photo}
           alt={`${product.name} in ${colorway.name}`}
           fill
-          sizes="(max-width: 768px) 90vw, 800px"
+          sizes="(max-width: 768px) 90vw, 1400px"
           className="object-cover"
           style={{ maskImage: FEATHER_MASK, WebkitMaskImage: FEATHER_MASK }}
         />

@@ -28,14 +28,17 @@ function ColorLayer({
   last: boolean;
 }) {
   const [a, b] = range;
-  const fade = 0.3 * (b - a);
+  // Half the fade sits before the boundary and half after, so adjacent
+  // layers cross mid-fade and their opacities always sum to ~1 — no dip
+  // where the product goes dark between finishes.
+  const f = 0.15 * (b - a);
   const opacity = useTransform(
     progress,
     first
-      ? [0, b - fade, b]
+      ? [0, b - f, b + f]
       : last
-        ? [a, a + fade, 1]
-        : [a, a + fade, b - fade, b],
+        ? [a - f, a + f, 1]
+        : [a - f, a + f, b - f, b + f],
     first ? [1, 1, 0] : last ? [0, 1, 1] : [0, 1, 1, 0],
   );
 

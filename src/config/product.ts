@@ -159,10 +159,10 @@ export const product: ProductConfig = {
     },
   ],
   colorways: [
-    { name: "Black", body: "#1b1b1f", glow: "#a9c1e8", image: "/products/black.jpg" },
-    { name: "White Smoke", body: "#d9d7d2", glow: "#e8e4da", image: "/products/white-smoke.jpg" },
-    { name: "Deep Plum", body: "#3c2440", glow: "#c9a0d8", image: "/products/deep-plum.jpg" },
-    { name: "Lunar Blue", body: "#2a3550", glow: "#8fb2e8", image: "/products/lunar-blue.jpg" },
+    { name: "Black", body: "#1b1b1f", glow: "#a9c1e8", image: "/products/black.jpg?v=2" },
+    { name: "White Smoke", body: "#d9d7d2", glow: "#e8e4da", image: "/products/white-smoke.jpg?v=2" },
+    { name: "Deep Plum", body: "#3c2440", glow: "#c9a0d8", image: "/products/deep-plum.jpg?v=2" },
+    { name: "Lunar Blue", body: "#2a3550", glow: "#8fb2e8", image: "/products/lunar-blue.jpg?v=2" },
   ],
   specs: [
     {
