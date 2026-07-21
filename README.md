@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Product Launch Template
 
-## Getting Started
+An Apple-style, scroll-driven product marketing site built with Next.js,
+Tailwind CSS, and Framer Motion. It currently promotes the Bose QuietComfort
+Ultra Earbuds II, but the product is fully configurable.
 
-First, run the development server:
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Promote a different product
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Everything product-specific lives in one file: [`src/config/product.ts`](src/config/product.ts).
+Edit the `product` object — name, tagline, price, story lines, features,
+colorways, and specs — and every section of the site updates automatically:
 
-## Learn More
+- **`tagline` / `subline`** — the hero headline and supporting copy.
+- **`silence.lines` / `silence.closing`** — the scroll-driven story scene.
+  Any number of lines works; they pace themselves across the scroll.
+- **`features`** — the bento cards. Each card picks one of four animated
+  ornaments via `visual`: `"anc"`, `"immersive"`, `"battery"`, or `"fit"`.
+- **`colorways`** — the finish picker. `body` tints the product render,
+  `glow` tints the ambient light behind it.
+- **`specs`** — grouped spec tables.
+- **`heroImage`** — optional. Drop a photo in `/public` (e.g.
+  `/public/product.png`), set `heroImage: "/product.png"`, and the real photo
+  replaces the built-in stylized render everywhere.
 
-To learn more about Next.js, take a look at the following resources:
+## Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/config/product.ts` — the only file you need to touch to swap products
+- `src/components/Hero.tsx` — scroll-choreographed hero
+- `src/components/SilenceScene.tsx` — the signature waveform-to-silence scene
+- `src/components/FeatureBento.tsx` — animated feature grid
+- `src/components/Colorways.tsx` — interactive finish picker
+- `src/components/Specs.tsx`, `BuySection.tsx`, `Footer.tsx`
+- `src/components/Nav.tsx`, `StickyBuyBar.tsx` — fixed chrome
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All motion respects `prefers-reduced-motion`.
