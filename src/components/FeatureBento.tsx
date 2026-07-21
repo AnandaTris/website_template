@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { product, type Feature } from "@/config/product";
+import { ParallaxBuds } from "./FloatingBuds";
 import { Reveal } from "./Reveal";
 
 function AncRings({ animate }: { animate: boolean }) {
@@ -94,7 +95,14 @@ export function FeatureBento() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="features" className="mx-auto max-w-5xl px-6 py-28 md:py-40">
+    <section
+      id="features"
+      className="relative mx-auto max-w-5xl px-6 py-28 md:py-40"
+    >
+      <ParallaxBuds
+        colorway={product.colorways[1]}
+        className="pointer-events-none absolute top-8 right-0 hidden h-72 w-72 lg:block"
+      />
       <Reveal>
         <p className="text-xs tracking-[0.3em] uppercase text-fog">Features</p>
         <h2 className="font-display mt-4 max-w-2xl text-4xl font-bold tracking-tight text-balance md:text-6xl">

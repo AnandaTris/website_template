@@ -1,9 +1,17 @@
 import { product } from "@/config/product";
+import { ParallaxBuds } from "./FloatingBuds";
 import { Reveal } from "./Reveal";
 
 export function Specs() {
   return (
-    <section id="specs" className="mx-auto max-w-5xl px-6 py-28 md:py-40">
+    <section
+      id="specs"
+      className="relative mx-auto max-w-5xl px-6 py-28 md:py-40"
+    >
+      <ParallaxBuds
+        colorway={product.colorways[2]}
+        className="pointer-events-none absolute top-10 right-0 hidden h-60 w-60 opacity-80 lg:block"
+      />
       <Reveal>
         <p className="text-xs tracking-[0.3em] uppercase text-fog">Specs</p>
         <h2 className="font-display mt-4 text-4xl font-bold tracking-tight md:text-6xl">

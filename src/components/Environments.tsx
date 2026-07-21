@@ -10,6 +10,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { product, type Environment } from "@/config/product";
+import { FloatingBuds } from "./FloatingBuds";
 
 /** Scroll range occupied by the opening line, before the first photo. */
 const INTRO_END = 0.16;
@@ -94,6 +95,12 @@ export function Environments() {
     [0, 0.04, INTRO_END - 0.04, INTRO_END],
     [0, 1, 1, 0],
   );
+  const budsOpacity = useTransform(
+    scrollYProgress,
+    [INTRO_END, INTRO_END + 0.06],
+    [0, 1],
+  );
+  const budsDrift = useTransform(scrollYProgress, [INTRO_END, 1], [30, -30]);
 
   const environments = product.environments;
   const span = (1 - INTRO_END) / environments.length;
@@ -147,6 +154,16 @@ export function Environments() {
             last={i === environments.length - 1}
           />
         ))}
+
+        <motion.div
+          style={{ opacity: budsOpacity, y: budsDrift }}
+          className="pointer-events-none absolute right-10 bottom-28 hidden h-44 w-44 md:block"
+        >
+          <FloatingBuds
+            colorway={product.colorways[0]}
+            className="h-full w-full"
+          />
+        </motion.div>
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
 import { product } from "@/config/product";
+import { FloatingBuds } from "./FloatingBuds";
 import { Reveal } from "./Reveal";
 
 export function BuySection() {
@@ -17,6 +18,10 @@ export function BuySection() {
       />
 
       <Reveal className="mx-auto flex max-w-2xl flex-col items-center text-center">
+        <FloatingBuds
+          colorway={product.colorways[3]}
+          className="mb-2 h-44 w-44"
+        />
         <h2 className="font-display text-4xl font-bold tracking-tight text-balance md:text-6xl">
           Ready when the world isn&rsquo;t.
         </h2>

@@ -11,6 +11,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { product } from "@/config/product";
+import { FloatingBuds } from "./FloatingBuds";
 
 /** One story line that fades in and out over a slice of scroll progress. */
 function FadeLine({
@@ -65,6 +66,8 @@ export function SilenceScene() {
   const amplitude = useTransform(scrollYProgress, [0.12, 0.72], [1, 0], {
     clamp: true,
   });
+  const budsOpacity = useTransform(scrollYProgress, [0.8, 0.9], [0, 1]);
+  const budsY = useTransform(scrollYProgress, [0.8, 0.9], [24, 0]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -149,6 +152,15 @@ export function SilenceScene() {
         <FadeLine progress={scrollYProgress} range={[0.78, 1]} final>
           {closing}
         </FadeLine>
+        <motion.div
+          style={{ opacity: budsOpacity, y: budsY }}
+          className="pointer-events-none absolute top-[10%] inset-x-0 mx-auto h-[20vh] w-[20vh]"
+        >
+          <FloatingBuds
+            colorway={product.colorways[0]}
+            className="h-full w-full"
+          />
+        </motion.div>
       </div>
     </section>
   );
