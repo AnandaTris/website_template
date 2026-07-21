@@ -65,7 +65,7 @@ function ColorName({
   const opacity = useTransform(
     progress,
     last ? [start, start + fade, 1] : [start, start + fade, b - fade, b],
-    last ? [0, 0.3, 0.3] : [0, 0.3, 0.3, 0],
+    last ? [0, 0.35, 0.35] : [0, 0.35, 0.35, 0],
   );
   const y = useTransform(progress, [start, b], [40, -40]);
 
@@ -77,6 +77,52 @@ function ColorName({
     >
       {colorway.name}
     </motion.p>
+  );
+}
+
+function ColorLabel({
+  progress,
+  range,
+  colorway,
+  index,
+  total,
+  last,
+}: {
+  progress: MotionValue<number>;
+  range: [number, number];
+  colorway: Colorway;
+  index: number;
+  total: number;
+  last: boolean;
+}) {
+  const [a, b] = range;
+  const fade = 0.3 * (b - a);
+  const opacity = useTransform(
+    progress,
+    last ? [a, a + fade, 1] : [a, a + fade, b - fade, b],
+    last ? [0, 1, 1] : [0, 1, 1, 0],
+  );
+  const y = useTransform(progress, [a, a + fade], [16, 0]);
+
+  return (
+    <motion.div
+      style={{ opacity, y }}
+      className="absolute inset-x-0 bottom-24 flex flex-col items-center gap-2"
+    >
+      <div className="flex items-center gap-3">
+        <span
+          className="h-3.5 w-3.5 rounded-full border border-white/30"
+          style={{ background: colorway.body }}
+          aria-hidden
+        />
+        <p className="font-display text-2xl font-semibold tracking-tight">
+          {colorway.name}
+        </p>
+      </div>
+      <p className="text-xs tracking-[0.25em] text-fog tabular-nums">
+        {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+      </p>
+    </motion.div>
   );
 }
 
@@ -120,6 +166,16 @@ export function ProductJourney() {
           colorway={colorways[0]}
           className="relative h-[55vh] aspect-square"
         />
+        <div className="absolute inset-x-0 bottom-24 flex items-center justify-center gap-3">
+          <span
+            className="h-3.5 w-3.5 rounded-full border border-white/30"
+            style={{ background: colorways[0].body }}
+            aria-hidden
+          />
+          <p className="font-display text-2xl font-semibold tracking-tight">
+            {colorways[0].name}
+          </p>
+        </div>
       </section>
     );
   }
@@ -160,6 +216,18 @@ export function ProductJourney() {
         >
           {product.journey.zoomCaption}
         </motion.p>
+
+        {colorways.map((colorway, i) => (
+          <ColorLabel
+            key={colorway.name}
+            progress={scrollYProgress}
+            range={segment(i)}
+            colorway={colorway}
+            index={i}
+            total={colorways.length}
+            last={i === colorways.length - 1}
+          />
+        ))}
       </div>
     </section>
   );
