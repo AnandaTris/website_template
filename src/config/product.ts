@@ -27,6 +27,17 @@ export type SpecGroup = {
   rows: { label: string; value: string }[];
 };
 
+export type Environment = {
+  /** Short eyebrow label, e.g. "In flight" */
+  name: string;
+  headline: string;
+  body: string;
+  /** Full URL (e.g. Unsplash CDN) or a path in /public */
+  image: string;
+  /** Photographer credit shown small in the corner */
+  credit?: string;
+};
+
 export type ProductConfig = {
   brand: string;
   name: string;
@@ -46,6 +57,15 @@ export type ProductConfig = {
   heroImage?: string;
   /** The scroll-driven story: lines fade through as the waveform stills */
   silence: { lines: string[]; closing: string };
+  /** Captions for the zoom-and-color scroll journey */
+  journey: {
+    /** Shown while the camera pushes in on the product */
+    zoomCaption: string;
+    /** Full-screen line that opens the environments scene */
+    environmentsIntro: string;
+  };
+  /** Scroll-through scenes of the product out in the world */
+  environments: Environment[];
   features: Feature[];
   colorways: Colorway[];
   specs: SpecGroup[];
@@ -70,6 +90,44 @@ export const product: ProductConfig = {
     ],
     closing: "Silence.",
   },
+  journey: {
+    zoomCaption: "Take a closer look.",
+    environmentsIntro: "Wherever the world gets loud.",
+  },
+  environments: [
+    {
+      name: "In flight",
+      headline: "Quiet at 40,000 feet.",
+      body: "Engine drone disappears before the seatbelt sign does.",
+      image:
+        "https://images.unsplash.com/photo-1716922928730-8571b025d16c?auto=format&fit=crop&w=1800&q=70",
+      credit: "Dan Barrett / Unsplash",
+    },
+    {
+      name: "In the city",
+      headline: "Quiet in the crowd.",
+      body: "Rush hour, on mute. Aware Mode when you want the street back.",
+      image:
+        "https://images.unsplash.com/photo-1761301006152-0396c08f3b8a?auto=format&fit=crop&w=1800&q=70",
+      credit: "Maxim Klimashin / Unsplash",
+    },
+    {
+      name: "At work",
+      headline: "Quiet where focus lives.",
+      body: "An open office, closed off. Calls that sound like a studio.",
+      image:
+        "https://images.unsplash.com/photo-1758598304642-54de59f8de4a?auto=format&fit=crop&w=1800&q=70",
+      credit: "Vitaly Gariev / Unsplash",
+    },
+    {
+      name: "In motion",
+      headline: "Quiet that keeps pace.",
+      body: "A fit that holds through the last mile. IPX4 for the weather.",
+      image:
+        "https://images.unsplash.com/photo-1758521960921-7d5eab7cf50a?auto=format&fit=crop&w=1800&q=70",
+      credit: "Vitaly Gariev / Unsplash",
+    },
+  ],
   features: [
     {
       title: "World-class noise cancellation",
